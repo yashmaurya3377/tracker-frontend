@@ -1,20 +1,21 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 
 const PlaySound = () => {
-  const audioRef = useRef(null);
-
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.play().catch(() => {
-        console.log("Autoplay blocked. User interaction needed.");
-      });
-    }
-  }, []);
+ 
 
   return (
-    <audio ref={audioRef} loop>
-      <source src="/horror.mp3" type="audio/mpeg" />
-    </audio>
+    <div className="flex flex-col items-center gap-4">
+      {/* Hidden audio element */}
+    
+
+      {/* Button to trigger play */}
+      <button
+        onClick={handlePlay}
+        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+      >
+        ▶️ Play Sound
+      </button>
+    </div>
   );
 };
 

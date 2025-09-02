@@ -1,91 +1,75 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
-import PlaySound from "./Sound";
 
-const VisitorsDashboard = () => {
-  const [visitors, setVisitors] = useState([]);
-  const [logs, setLogs] = useState([]);
+export default function WelcomePage() {
+  const audioRef = useRef(null);
 
-  const fakeLogs = [
-    "🔍 Initializing system scan...",
-    "✔️ Collecting browser info...",
-    "📡 Detecting IP address...",
-    "💻 Analyzing operating system...",
-    "🔋 Reading battery status...",
-    "🖥 Gathering screen resolution...",
-    "🌐 Capturing language preferences...",
-    "⚡ Optimizing database...",
-    "📂 Storing visitor data...",
-    "✅ Tracking completed successfully!",
-  ];
-
-  // Fetch visitors
-  useEffect(() => {
-    const fetchVisitors = async () => {
-      try {
-        const res = await axios.get(
-          "https://tracker-backend-b55z.onrender.com/api/visitors"
-        );
-        setVisitors(res.data);
-      } catch (err) {
-        console.error("Error fetching visitors:", err);
-      }
-    };
-    fetchVisitors();
-  }, []);
-
-  // Fake logs
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < fakeLogs.length) {
-        setLogs((prev) => [...prev, fakeLogs[i]]);
-        i++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 600);
-    return () => clearInterval(interval);
-  }, []);
+  const handlePlay = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0; // restart from beginning
+      audioRef.current.play().catch((err) => {
+        console.log("Play failed:", err);
+      });
+    }
+  };
 
   return (
-    <div className="relative w-full min-h-screen bg-black text-green-400 font-mono overflow-y-auto flex flex-col items-center p-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100 via-white to-blue-50 text-center p-6">
+      {/* Hidden audio element */}
+      <audio ref={audioRef}>
+        <source src="/beep.mp3" type="audio/mpeg" />
+      </audio>
+
+      {/* Animated heading */}
       <motion.h1
-        className="text-2xl md:text-4xl font-bold text-red-600 mb-6 text-center z-10"
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.8 }}
+        className="text-5xl font-bold text-blue-700 mb-4"
       >
-        Visitor Tracking Dashboard
+        👋 Welcome to <span className="text-blue-900">Our Service</span>
       </motion.h1>
 
-      {/* Sound */}
-      <PlaySound />
-
-      {/* Fake Logs */}
-      <motion.div
-        className="w-full max-w-2xl bg-black/80 border border-green-600 rounded-lg p-4 mb-6 z-10"
+      {/* Subtitle */}
+      <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
+        transition={{ delay: 0.5, duration: 0.8 }}
+        className="text-lg text-gray-600 mb-8 max-w-xl"
       >
-        <div className="space-y-2">
-          {logs.map((log, i) => (
-            <motion.p
-              key={i}
-              className="text-sm md:text-base text-green-400"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.2, delay: i * 0.05 }}
-            >
-              {log}
-            </motion.p>
-          ))}
-        </div>
+        We’re glad to have you here. Explore our solutions and let’s build something amazing together!
+      </motion.p>
+
+      {/* Call-to-action buttons */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 0.8 }}
+        className="flex gap-4"
+      >
+        <button
+          onClick={handlePlay}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl shadow-lg"
+        >
+          Get Started
+        </button>
+        <button
+          onClick={handlePlay}
+          className="px-6 py-3 rounded-2xl shadow-lg border border-gray-400 hover:bg-gray-100"
+        >
+          Learn More
+        </button>
       </motion.div>
+
+      {/* Footer */}
+      <motion.footer
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-6 text-gray-500 text-sm"
+      >
+        © {new Date().getFullYear()} Your Company Name. All rights reserved.
+      </motion.footer>
     </div>
   );
-};
-
-export default VisitorsDashboard;
+}

@@ -1,13 +1,13 @@
 import React from "react";
 import TrackVisitor from "./TrackVisitor";
-import VisitorsDashboard from "./VisitorsDashboard";
+import WelcomePage from "./VisitorsDashboard";
 
 function App() {
   return (
     <div>
       
       <TrackVisitor />
-      <VisitorsDashboard />
+      <WelcomePage/>
     </div>
   );
 }
